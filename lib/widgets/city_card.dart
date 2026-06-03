@@ -39,6 +39,7 @@ class CityCard extends StatelessWidget {
                   fontSize: 18,
                 ),
               ),
+              //function given to run later so parenthesis empty
               IconButton(
                 onPressed: () { 
                   context.read<FavoritesProvider>().toggleCityFavorite(city.id);

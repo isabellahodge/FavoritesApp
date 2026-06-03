@@ -3,6 +3,7 @@ import '/widgets/city_card.dart';
 import 'package:provider/provider.dart';
 import '../providers/favorites_provider.dart';
 import '../widgets/hobby_row.dart';
+import '../widgets/book_page.dart';
 
 enum ContentCategory {
   cities,
@@ -46,6 +47,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
                   label: Text("Books"))
               ], 
               selected: {selectedCategory},
+              //first since only one category selected at a time
               onSelectionChanged: (selection) {
                 setState(() {
                   selectedCategory = selection.first;
@@ -62,6 +64,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
                   borderRadius: BorderRadius.circular(12)
                 )
               ),
+              //filters items shown on the screen
               onChanged: (value) {
                 setState(() {
                   searchText = value;
@@ -92,8 +95,12 @@ class _BrowseScreenState extends State<BrowseScreen> {
                         },
                       );
                     case ContentCategory.books:
-                      return Center(
-                        child: Text("Books Coming Soon"),
+                      return ListView.builder(
+                        itemCount: favoritesProvider.books.length,
+                        itemBuilder: (context, index) {
+                          final book = favoritesProvider.books[index];
+                          return BookPage(book: book);
+                        },
                       );
                   }
                 }

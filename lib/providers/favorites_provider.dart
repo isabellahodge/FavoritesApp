@@ -9,6 +9,7 @@ class FavoritesProvider extends ChangeNotifier {
 
   final cities = sampleCities;
   final hobbies = sampleHobbies;
+  final books = sampleBooks;
 
   FavoritesProvider() {
     loadFavorites();
@@ -19,6 +20,14 @@ class FavoritesProvider extends ChangeNotifier {
       (hobby) => hobby.id == hobbyId,
     );
     hobby.isFavorite = !hobby.isFavorite;
+    notifyListeners();
+  }
+
+  void toggleBookFavorite(int bookId) {
+    final book = books.firstWhere(
+      (book) => book.id == bookId,
+    );
+    book.isFavorite = !book.isFavorite;
     notifyListeners();
   }
 
