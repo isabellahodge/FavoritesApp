@@ -34,27 +34,38 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         padding: EdgeInsets.all(16),
         child: Column(
           children: [
-            SegmentedButton(
-              segments: [
-                ButtonSegment(
-                  value: ContentCategory.cities,
-                  label: Text("Cities")),
-                ButtonSegment(
-                  value: ContentCategory.hobbies,
-                  label: Text("Hobbies")),
-                ButtonSegment(
-                  value: ContentCategory.books,
-                  label: Text("Books"))
-              ], 
-              selected: {selectedCategory},
-              //first since only one category selected at a time
-              onSelectionChanged: (selection) {
-                setState(() {
-                  selectedCategory = selection.first;
-                });
-              },),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: SegmentedButton(
+                    segments: [
+                      ButtonSegment(
+                        value: ContentCategory.cities,
+                        label: Text("Cities")),
+                      ButtonSegment(
+                        value: ContentCategory.hobbies,
+                        label: Text("Hobbies")),
+                      ButtonSegment(
+                        value: ContentCategory.books,
+                        label: Text("Books"))
+                    ], 
+                    selected: {selectedCategory},
+                    //first since only one category selected at a time
+                    onSelectionChanged: (selection) {
+                      setState(() {
+                        selectedCategory = selection.first;
+                      });
+                    },
+                  ),
+                ),
+                SizedBox(width: 16),
+                ConfirmClear(),
+              ]
+            ),
+          
 
-            SizedBox(height: 16,),
+            SizedBox(height: 16),
 
             TextField(
               decoration: InputDecoration(
@@ -126,7 +137,58 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             ),
           ],
         ),
-        )),
+      ),
+    ));
+  }
+}
+
+class ConfirmClear extends StatelessWidget {
+  const ConfirmClear({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+    final favoritesProvider = Provider.of<FavoritesProvider>(context);
+
+    return TextButton.icon(
+      icon: Icon(
+        Icons.delete_sweep, 
+        color: Colors.red
+      ),
+      label: Text(
+        "Clear All Favorites", 
+        style: TextStyle(
+          color: Colors.red,
+          fontSize: 11
+        ),
+      ),
+      onPressed: () {
+        showDialog(
+          context: context, 
+          builder: (context) {
+            return AlertDialog(
+              title: Text("Clear all favorites?"),
+              content: Text("This action will clear all favorited cities, hobbies, and books. Do you wish to proceed?"),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  }, 
+                  child: Text("Cancel")
+                ),
+                FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: Colors.red),
+                  onPressed: () {
+                    favoritesProvider.clearAllFavorites();
+                    Navigator.pop(context);
+                  },
+                  child: Text("Clear All Favorites")
+                )
+              ],
+            );
+          }
+        );
+      },
     );
   }
 }

@@ -106,4 +106,20 @@ class FavoritesProvider extends ChangeNotifier {
 
     notifyListeners();
   }
+
+  Future<void> clearAllFavorites() async {
+    for (final city in cities) {
+      city.isFavorite = false;
+    } 
+
+    for (final hobby in hobbies) {
+      hobby.isFavorite = false;
+    } 
+
+    for (final book in books) {
+      book.isFavorite = false;
+    } 
+    await saveFavorites();
+    notifyListeners();
+  }
 }
