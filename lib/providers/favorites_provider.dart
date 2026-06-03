@@ -20,6 +20,8 @@ class FavoritesProvider extends ChangeNotifier {
       (hobby) => hobby.id == hobbyId,
     );
     hobby.isFavorite = !hobby.isFavorite;
+
+    saveFavorites();
     notifyListeners();
   }
 
@@ -28,6 +30,8 @@ class FavoritesProvider extends ChangeNotifier {
       (book) => book.id == bookId,
     );
     book.isFavorite = !book.isFavorite;
+
+    saveFavorites();
     notifyListeners();
   }
 
@@ -44,31 +48,60 @@ class FavoritesProvider extends ChangeNotifier {
     city.isFavorite = !city.isFavorite;
 
     saveFavorites();
-
     notifyListeners();
   }
 
   Future<void> saveFavorites() async {
     final prefs = await SharedPreferences.getInstance();
 
-    final favoriteIds = cities
+    final favoriteCityIds = cities
         .where((city) => city.isFavorite)
         .map((city) => city.id.toString())
         .toList();
 
     await prefs.setStringList(
       'favoriteCities',
-      favoriteIds,
+      favoriteCityIds,
+    );
+
+    final favoriteHobbyIds = hobbies
+        .where((hobby) => hobby.isFavorite)
+        .map((hobby) => hobby.id.toString())
+        .toList();
+
+    await prefs.setStringList(
+      'favoriteHobbies',
+      favoriteHobbyIds,
+    );
+
+    final favoriteBookIds = books
+        .where((book) => book.isFavorite)
+        .map((book) => book.id.toString())
+        .toList();
+
+    await prefs.setStringList(
+      'favoriteBooks',
+      favoriteBookIds,
     );
   }
 
   Future<void> loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
 
-    final favoriteIds = prefs.getStringList('favoriteCities') ?? [];
+    final favoriteCityIds = prefs.getStringList('favoriteCities') ?? [];
+    final favoriteHobbyIds = prefs.getStringList('favoriteHobbies') ?? [];
+    final favoriteBookIds = prefs.getStringList('favoriteBooks') ?? [];
 
     for (final city in cities) {
-      city.isFavorite = favoriteIds.contains(city.id.toString());
+      city.isFavorite = favoriteCityIds.contains(city.id.toString());
+    }
+
+    for (final hobby in hobbies) {
+      hobby.isFavorite = favoriteHobbyIds.contains(hobby.id.toString());
+    }
+
+    for (final book in books) {
+      book.isFavorite = favoriteBookIds.contains(book.id.toString());
     }
 
     notifyListeners();

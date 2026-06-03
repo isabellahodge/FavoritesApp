@@ -1,12 +1,132 @@
 import 'package:flutter/material.dart';
+import '/widgets/city_card.dart';
+import 'package:provider/provider.dart';
+import '../providers/favorites_provider.dart';
+import '../widgets/hobby_row.dart';
+import '../widgets/book_page.dart';
 
-class FavoritesScreen extends StatelessWidget {
+enum ContentCategory {
+  cities,
+  hobbies,
+  books,
+}
+
+class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
 
   @override
+  State<FavoritesScreen> createState() => _FavoritesScreenState();
+}
+
+class _FavoritesScreenState extends State<FavoritesScreen> {
+  ContentCategory selectedCategory = ContentCategory.cities;
+  String searchText = "";
+
+  String get searchHint => "Search ${selectedCategory.name}";
+
+  @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text("Favorites Screen"),
+
+    final favoritesProvider = Provider.of<FavoritesProvider>(context);
+    
+    return Scaffold(
+      body: SafeArea(child: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          children: [
+            SegmentedButton(
+              segments: [
+                ButtonSegment(
+                  value: ContentCategory.cities,
+                  label: Text("Cities")),
+                ButtonSegment(
+                  value: ContentCategory.hobbies,
+                  label: Text("Hobbies")),
+                ButtonSegment(
+                  value: ContentCategory.books,
+                  label: Text("Books"))
+              ], 
+              selected: {selectedCategory},
+              //first since only one category selected at a time
+              onSelectionChanged: (selection) {
+                setState(() {
+                  selectedCategory = selection.first;
+                });
+              },),
+
+            SizedBox(height: 16,),
+
+            TextField(
+              decoration: InputDecoration(
+                prefixIcon: Icon(Icons.search),
+                hintText: searchHint,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12)
+                )
+              ),
+              //filters items shown on the screen
+              onChanged: (value) {
+                setState(() {
+                  searchText = value;
+                });
+              },
+            ),
+
+            SizedBox(height: 16),
+
+            Expanded(
+              child: Builder(
+                builder: (context) {
+                  switch (selectedCategory) {
+                    case ContentCategory.cities:
+                      final favoriteCities = favoritesProvider.cities
+                        .where((city) => city.isFavorite
+                      ).toList();
+                      return favoriteCities.isEmpty ? 
+                      Center(
+                        child: Text("No favorite cities yet!")
+                      ) : ListView.builder(
+                        itemCount: favoriteCities.length,
+                        itemBuilder: (context, index) {
+                          final city = favoriteCities[index];
+                          return CityCard(city: city);
+                        },
+                      );
+                    case ContentCategory.hobbies:
+                      final favoriteHobbies = favoritesProvider.hobbies
+                        .where((hobby) => hobby.isFavorite
+                      ).toList();
+                      return favoriteHobbies.isEmpty ? 
+                      Center(
+                        child: Text("No favorite hobbies yet!")
+                      ) : ListView.builder(
+                        itemCount: favoriteHobbies.length,
+                        itemBuilder: (context, index) {
+                          final hobby = favoriteHobbies[index];
+                          return HobbyRow(hobby: hobby);
+                        },
+                      );
+                    case ContentCategory.books:
+                      final favoriteBooks = favoritesProvider.books
+                        .where((book) => book.isFavorite
+                      ).toList();
+                      return favoriteBooks.isEmpty ? 
+                      Center(
+                        child: Text("No favorite books yet!")
+                      ) : ListView.builder(
+                        itemCount: favoriteBooks.length,
+                        itemBuilder: (context, index) {
+                          final book = favoriteBooks[index];
+                          return BookPage(book: book);
+                        },
+                      );
+                  }
+                }
+              ),
+            ),
+          ],
+        ),
+        )),
     );
   }
 }
