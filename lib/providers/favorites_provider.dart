@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/sample_data.dart';
 
+//File using Shared Preferences to save user preferences and settings
+
 class FavoritesProvider extends ChangeNotifier {
 
   bool isDarkMode = false;
@@ -15,6 +17,7 @@ class FavoritesProvider extends ChangeNotifier {
     loadFavorites();
   }
 
+  //toggles update the favorited content and dark mode setting on the UI
   void toggleHobbyFavorite(int hobbyId) {
     final hobby = hobbies.firstWhere(
       (hobby) => hobby.id == hobbyId,
@@ -52,11 +55,13 @@ class FavoritesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  //adds dark mode preference so it persists on restart/reload
   Future<void> saveDarkMode(bool darkMode) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('darkMode', darkMode);
   }
 
+  //adds favorited content to preference so it persists on restart/reload
   Future<void> saveFavorites() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -91,6 +96,7 @@ class FavoritesProvider extends ChangeNotifier {
     );
   }
 
+  //restores user preferences on restart/reload
   Future<void> loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -115,6 +121,7 @@ class FavoritesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  //unfavorites all content from all categories
   Future<void> clearAllFavorites() async {
     for (final city in cities) {
       city.isFavorite = false;

@@ -3,6 +3,8 @@ import '../models/book_model.dart';
 import 'package:provider/provider.dart';
 import '../providers/favorites_provider.dart';
 
+//File displaying the book content
+
 class BookPage extends StatelessWidget {
   final BookModel book;
 

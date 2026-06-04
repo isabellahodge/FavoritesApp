@@ -2,6 +2,8 @@ import 'package:favorites/providers/favorites_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+//File with the functionality for the favorite app setting screen
+
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -26,6 +28,7 @@ class SettingsScreen extends StatelessWidget {
 
               SizedBox(height: 24),
               
+              //added card to dark mode for cohesive design
               Card(
                 child: Padding(
                 padding: EdgeInsets.all(16),

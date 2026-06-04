@@ -5,12 +5,15 @@ import '../providers/favorites_provider.dart';
 import '../widgets/hobby_row.dart';
 import '../widgets/book_page.dart';
 
+//File with the functionality for the favorite app browse screen
+
 enum ContentCategory {
   cities,
   hobbies,
   books,
 }
 
+//widget that displays the browse screen content
 class BrowseScreen extends StatefulWidget {
   const BrowseScreen({super.key});
 
@@ -34,6 +37,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
         padding: EdgeInsets.all(16),
         child: Column(
           children: [
+            //displays the segment button options
             SegmentedButton(
               segments: [
                 ButtonSegment(
@@ -47,15 +51,15 @@ class _BrowseScreenState extends State<BrowseScreen> {
                   label: Text("Books"))
               ], 
               selected: {selectedCategory},
-              //first since only one category selected at a time
               onSelectionChanged: (selection) {
                 setState(() {
                   selectedCategory = selection.first;
                 });
               },),
 
-            SizedBox(height: 16,),
+            SizedBox(height: 16),
 
+            //displays the search bar feature
             TextField(
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.search),
@@ -64,7 +68,6 @@ class _BrowseScreenState extends State<BrowseScreen> {
                   borderRadius: BorderRadius.circular(12)
                 )
               ),
-              //filters items shown on the screen
               onChanged: (value) {
                 setState(() {
                   searchText = value;
@@ -74,6 +77,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
 
             SizedBox(height: 16),
 
+            //displays the content categories, modified to update with the search feature
             Expanded(
               child: Builder(
                 builder: (context) {

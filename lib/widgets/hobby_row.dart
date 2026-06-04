@@ -3,6 +3,8 @@ import '../models/hobby_model.dart';
 import 'package:provider/provider.dart';
 import '../providers/favorites_provider.dart';
 
+//file displaying the hobby content
+
 class HobbyRow extends StatelessWidget {
   final HobbyModel hobby;
 

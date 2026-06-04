@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/favorites_provider.dart';
 
+//File displaying the city content
+
 class CityCard extends StatelessWidget {
   final CityModel city;
   
@@ -39,7 +41,6 @@ class CityCard extends StatelessWidget {
                   fontSize: 18,
                 ),
               ),
-              //function given to run later so parenthesis empty
               IconButton(
                 onPressed: () { 
                   context.read<FavoritesProvider>().toggleCityFavorite(city.id);

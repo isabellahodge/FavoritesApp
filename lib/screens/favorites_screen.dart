@@ -5,12 +5,16 @@ import '../providers/favorites_provider.dart';
 import '../widgets/hobby_row.dart';
 import '../widgets/book_page.dart';
 
+//File with the functionality for the favorite app favorite screen
+//Extends on format from browse screen
+
 enum ContentCategory {
   cities,
   hobbies,
   books,
 }
 
+//widget that displays the favorite screen content
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
 
@@ -34,6 +38,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         padding: EdgeInsets.all(16),
         child: Column(
           children: [
+            //displays the segment button options and clear favorite button
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -51,7 +56,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         label: Text("Books"))
                     ], 
                     selected: {selectedCategory},
-                    //first since only one category selected at a time
                     onSelectionChanged: (selection) {
                       setState(() {
                         selectedCategory = selection.first;
@@ -64,9 +68,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               ]
             ),
           
-
             SizedBox(height: 16),
 
+            //displays the search bar feature
             TextField(
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.search),
@@ -75,7 +79,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   borderRadius: BorderRadius.circular(12)
                 )
               ),
-              //filters items shown on the screen
               onChanged: (value) {
                 setState(() {
                   searchText = value;
@@ -85,6 +88,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
             SizedBox(height: 16),
 
+            //displays only the favorited content from categories, updates with the search feature
             Expanded(
               child: Builder(
                 builder: (context) {
@@ -145,6 +149,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   }
 }
 
+//widget to display clear favorites button and alert pop up confirmation
 class ConfirmClear extends StatelessWidget {
   const ConfirmClear({super.key});
 
