@@ -37,6 +37,7 @@ class FavoritesProvider extends ChangeNotifier {
 
   void toggleDarkMode(bool value) {
     isDarkMode = value;
+    saveDarkMode(isDarkMode);
     notifyListeners();
   }
 
@@ -49,6 +50,11 @@ class FavoritesProvider extends ChangeNotifier {
 
     saveFavorites();
     notifyListeners();
+  }
+
+  Future<void> saveDarkMode(bool darkMode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('darkMode', darkMode);
   }
 
   Future<void> saveFavorites() async {
@@ -103,6 +109,8 @@ class FavoritesProvider extends ChangeNotifier {
     for (final book in books) {
       book.isFavorite = favoriteBookIds.contains(book.id.toString());
     }
+
+    isDarkMode = prefs.getBool('darkMode') ?? false;
 
     notifyListeners();
   }

@@ -26,23 +26,28 @@ class SettingsScreen extends StatelessWidget {
 
               SizedBox(height: 24),
               
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Dark Mode",
-                    style: TextStyle(
-                      fontSize: 18,
-                    ),
-                  ),
+              Card(
+                child: Padding(
+                padding: EdgeInsets.all(16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Dark Mode",
+                        style: TextStyle(
+                          fontSize: 18,
+                        ),
+                      ),
 
-                  Switch(
-                    value: favoritesProvider.isDarkMode,
-                    onChanged: (value) {
-                      favoritesProvider.toggleDarkMode(value);
-                    },
+                      Switch(
+                        value: favoritesProvider.isDarkMode,
+                        onChanged: (value) {
+                          favoritesProvider.toggleDarkMode(value);
+                        },
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ],
           ),

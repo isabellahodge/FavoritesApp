@@ -79,26 +79,35 @@ class _BrowseScreenState extends State<BrowseScreen> {
                 builder: (context) {
                   switch (selectedCategory) {
                     case ContentCategory.cities:
+                      final cities = favoritesProvider.cities
+                      .where((city) => city.cityName.toLowerCase().contains(searchText.toLowerCase()))
+                      .toList();
                       return ListView.builder(
-                        itemCount: favoritesProvider.cities.length,
+                        itemCount: cities.length,
                         itemBuilder: (context, index) {
-                          final city = favoritesProvider.cities[index];
+                          final city = cities[index];
                           return CityCard(city: city);
                         },
                       );
                     case ContentCategory.hobbies:
+                      final hobbies = favoritesProvider.hobbies
+                      .where((hobby) => hobby.hobbyName.toLowerCase().contains(searchText.toLowerCase()))
+                      .toList();
                       return ListView.builder(
-                        itemCount: favoritesProvider.hobbies.length,
+                        itemCount: hobbies.length,
                         itemBuilder: (context, index) {
-                          final hobby = favoritesProvider.hobbies[index];
+                          final hobby = hobbies[index];
                           return HobbyRow(hobby: hobby);
                         },
                       );
                     case ContentCategory.books:
+                      final books = favoritesProvider.books
+                      .where((book) => book.bookTitle.toLowerCase().contains(searchText.toLowerCase()))
+                      .toList();
                       return ListView.builder(
-                        itemCount: favoritesProvider.books.length,
+                        itemCount: books.length,
                         itemBuilder: (context, index) {
-                          final book = favoritesProvider.books[index];
+                          final book = books[index];
                           return BookPage(book: book);
                         },
                       );

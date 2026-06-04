@@ -91,8 +91,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   switch (selectedCategory) {
                     case ContentCategory.cities:
                       final favoriteCities = favoritesProvider.cities
-                        .where((city) => city.isFavorite
-                      ).toList();
+                        .where((city) => city.isFavorite &&
+                        city.cityName.toLowerCase().contains(searchText.toLowerCase()))
+                        .toList();
                       return favoriteCities.isEmpty ? 
                       Center(
                         child: Text("No favorite cities yet!")
@@ -105,8 +106,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       );
                     case ContentCategory.hobbies:
                       final favoriteHobbies = favoritesProvider.hobbies
-                        .where((hobby) => hobby.isFavorite
-                      ).toList();
+                        .where((hobby) => hobby.isFavorite &&
+                        hobby.hobbyName.toLowerCase().contains(searchText.toLowerCase()))
+                        .toList();
                       return favoriteHobbies.isEmpty ? 
                       Center(
                         child: Text("No favorite hobbies yet!")
@@ -119,8 +121,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       );
                     case ContentCategory.books:
                       final favoriteBooks = favoritesProvider.books
-                        .where((book) => book.isFavorite
-                      ).toList();
+                        .where((book) => book.isFavorite &&
+                        book.bookTitle.toLowerCase().contains(searchText.toLowerCase()))
+                        .toList();
                       return favoriteBooks.isEmpty ? 
                       Center(
                         child: Text("No favorite books yet!")
@@ -156,7 +159,7 @@ class ConfirmClear extends StatelessWidget {
         color: Colors.red
       ),
       label: Text(
-        "Clear All Favorites", 
+        "Clear Favorites", 
         style: TextStyle(
           color: Colors.red,
           fontSize: 11
