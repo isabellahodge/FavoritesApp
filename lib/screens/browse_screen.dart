@@ -3,6 +3,9 @@ import '/widgets/city_card.dart';
 import 'package:provider/provider.dart';
 import '../providers/favorites_provider.dart';
 import '../widgets/hobby_row.dart';
+import '../widgets/book_page.dart';
+
+//File with the functionality for the favorite app browse screen
 
 enum ContentCategory {
   cities,
@@ -10,6 +13,7 @@ enum ContentCategory {
   books,
 }
 
+//widget that displays the browse screen content
 class BrowseScreen extends StatefulWidget {
   const BrowseScreen({super.key});
 
@@ -33,6 +37,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
         padding: EdgeInsets.all(16),
         child: Column(
           children: [
+            //displays the segment button options
             SegmentedButton(
               segments: [
                 ButtonSegment(
@@ -52,8 +57,9 @@ class _BrowseScreenState extends State<BrowseScreen> {
                 });
               },),
 
-            SizedBox(height: 16,),
+            SizedBox(height: 16),
 
+            //displays the search bar feature
             TextField(
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.search),
@@ -71,29 +77,43 @@ class _BrowseScreenState extends State<BrowseScreen> {
 
             SizedBox(height: 16),
 
+            //displays the content categories, modified to update with the search feature
             Expanded(
               child: Builder(
                 builder: (context) {
                   switch (selectedCategory) {
                     case ContentCategory.cities:
+                      final cities = favoritesProvider.cities
+                      .where((city) => city.cityName.toLowerCase().contains(searchText.toLowerCase()))
+                      .toList();
                       return ListView.builder(
-                        itemCount: favoritesProvider.cities.length,
+                        itemCount: cities.length,
                         itemBuilder: (context, index) {
-                          final city = favoritesProvider.cities[index];
+                          final city = cities[index];
                           return CityCard(city: city);
                         },
                       );
                     case ContentCategory.hobbies:
+                      final hobbies = favoritesProvider.hobbies
+                      .where((hobby) => hobby.hobbyName.toLowerCase().contains(searchText.toLowerCase()))
+                      .toList();
                       return ListView.builder(
-                        itemCount: favoritesProvider.hobbies.length,
+                        itemCount: hobbies.length,
                         itemBuilder: (context, index) {
-                          final hobby = favoritesProvider.hobbies[index];
+                          final hobby = hobbies[index];
                           return HobbyRow(hobby: hobby);
                         },
                       );
                     case ContentCategory.books:
-                      return Center(
-                        child: Text("Books Coming Soon"),
+                      final books = favoritesProvider.books
+                      .where((book) => book.bookTitle.toLowerCase().contains(searchText.toLowerCase()))
+                      .toList();
+                      return ListView.builder(
+                        itemCount: books.length,
+                        itemBuilder: (context, index) {
+                          final book = books[index];
+                          return BookPage(book: book);
+                        },
                       );
                   }
                 }

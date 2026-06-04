@@ -3,6 +3,8 @@ import 'package:favorites/screens/favorites_screen.dart';
 import 'package:favorites/screens/settings_screen.dart';
 import 'package:flutter/material.dart';
 
+//File with the functionality for the favorite app current screen and navigation bar
+
 class ContentView extends StatefulWidget {
   const ContentView({super.key});
 
@@ -22,7 +24,6 @@ class _ContentViewState extends State<ContentView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(title: Text("App")),
       body: screens[selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
